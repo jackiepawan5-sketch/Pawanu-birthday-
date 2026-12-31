@@ -147,7 +147,34 @@ footer{padding:28px;text-align:center;color:#c99eae;font:11px Arial,sans-serif;l
   </div>
 </section>
 <footer>MADE WITH LOVE · JUST FOR PAWANU · 01 JANUARY 2027</footer>
-<script>
+<script>let currentSlide = 0;
+let slideTimer;
+
+function showSlide(index){
+  const slides = document.querySelectorAll('.slide');
+  currentSlide = (index + slides.length) % slides.length;
+
+  slides.forEach((slide,i)=>{
+    slide.classList.toggle('active',i===currentSlide);
+  });
+
+  document.getElementById('slideCount').textContent =
+    (currentSlide+1)+' / '+slides.length;
+}
+
+function changeSlide(direction){
+  showSlide(currentSlide+direction);
+  startSlideshow();
+}
+
+function startSlideshow(){
+  clearInterval(slideTimer);
+  slideTimer = setInterval(()=>{
+    showSlide(currentSlide+1);
+  },4000);
+}
+
+startSlideshow();
 let audioCtx=null, melodyTimer=null, playing=false, note=0;
 const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
 function playNote(){
