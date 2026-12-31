@@ -170,33 +170,6 @@ function sparkle(){
  document.body.appendChild(s);setTimeout(()=>s.remove(),14500);
 }
 setInterval(sparkle,950);
-</script>let currentSlide = 0;
-let slideTimer;
-
-function showSlide(index){
-  const slides = document.querySelectorAll('.slide');
-  currentSlide = (index + slides.length) % slides.length;
-
-  slides.forEach((slide,i)=>{
-    slide.classList.toggle('active',i===currentSlide);
-  });
-
-  document.getElementById('slideCount').textContent =
-    (currentSlide+1)+' / '+slides.length;
-}
-
-function changeSlide(direction){
-  showSlide(currentSlide+direction);
-  startSlideshow();
-}
-
-function startSlideshow(){
-  clearInterval(slideTimer);
-  slideTimer = setInterval(()=>{
-    showSlide(currentSlide+1);
-  },4000);
-}
-
-startSlideshow();
+</script>
 </body>
 </html>
