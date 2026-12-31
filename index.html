@@ -30,7 +30,55 @@ p{line-height:1.9;color:#f4dce5;font-size:1.05rem}
 .letter p{color:#65334a;text-align:left}
 .letter .sign{font-style:italic;text-align:right;color:#a13e61;font-size:1.4rem}
 .memories{background:#1b0b1b}
-.memory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:28px auto;max-width:560px}
+.memory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:28px auto;max-width:560px}.slideshow{
+  position:relative;
+  max-width:620px;
+  margin:30px auto;
+  overflow:hidden;
+  border-radius:18px;
+  background:#100811;
+  border:1px solid #f7d6a055;
+  box-shadow:0 20px 55px #0009;
+}
+.slide{display:none;position:relative}
+.slide.active{display:block;animation:fadeZoom 1s ease}
+.slide img{
+  width:100%;
+  height:min(65vh,480px);
+  object-fit:cover;
+  display:block;
+}
+.slide-caption{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  padding:45px 15px 20px;
+  background:linear-gradient(transparent,#160814dd);
+  color:#fff1e8;
+  font-size:18px;
+}
+@keyframes fadeZoom{
+  from{opacity:0;transform:scale(1.04)}
+  to{opacity:1;transform:scale(1)}
+}
+.slide-controls{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  margin:20px auto;
+}
+.slide-controls button{
+  border:1px solid #f7d6a0aa;
+  background:#ffffff12;
+  color:#fff1e8;
+  border-radius:50%;
+  width:45px;
+  height:45px;
+  font-size:20px;
+  cursor:pointer;
+}
+.slide-count{color:var(--gold);font:13px Arial}
 .memory{min-height:150px;border:1px dashed #f7d6a077;border-radius:12px;display:grid;place-items:center;padding:16px;color:#f7d6a0;background:linear-gradient(145deg,#ffffff0c,#ff789c12);font:12px Arial,sans-serif;letter-spacing:.08em}
 .memory span{font-size:2rem;display:block;margin-bottom:8px}
 .final{background:radial-gradient(ellipse at center,#6b2c49,#2b1024 65%)}
@@ -122,6 +170,33 @@ function sparkle(){
  document.body.appendChild(s);setTimeout(()=>s.remove(),14500);
 }
 setInterval(sparkle,950);
-</script>
+</script>let currentSlide = 0;
+let slideTimer;
+
+function showSlide(index){
+  const slides = document.querySelectorAll('.slide');
+  currentSlide = (index + slides.length) % slides.length;
+
+  slides.forEach((slide,i)=>{
+    slide.classList.toggle('active',i===currentSlide);
+  });
+
+  document.getElementById('slideCount').textContent =
+    (currentSlide+1)+' / '+slides.length;
+}
+
+function changeSlide(direction){
+  showSlide(currentSlide+direction);
+  startSlideshow();
+}
+
+function startSlideshow(){
+  clearInterval(slideTimer);
+  slideTimer = setInterval(()=>{
+    showSlide(currentSlide+1);
+  },4000);
+}
+
+startSlideshow();
 </body>
 </html>
